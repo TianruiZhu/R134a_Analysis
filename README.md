@@ -86,4 +86,4 @@ The dataset and scenario were supplied for MFE411TC at Xi’an Jiaotong-Liverpoo
 
 Grouped validation follows the principle discussed by D. R. Roberts et al., Ecography 40, 913–929, 2017, https://doi.org/10.1111/ecog.02881.
 
-OpenAI Codex assisted with the original implementation, code execution, verification, documentation and presentation preparation. The revised analysis script was supplied with the student's revised report. The author should record their own checks and any other assistance in the module's required declaration.
+The original implementation was produced with the OpenAI Codex assistant. The revised analysis, the three figures and the report text were produced with the DeepSeek Harness assistant. The author reviewed the code, re-ran the pipeline, verified every reported value against `reference_metrics.json`, and is responsible for the interpretation, limitations and conclusions.
