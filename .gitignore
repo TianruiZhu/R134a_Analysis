@@ -1,0 +1,13 @@
+*.xlsx
+*.xls
+*.csv
+*.png
+*.pdf
+*.docx
+*.pptx
+results/
+data/
+__pycache__/
+.venv/
+.env
+*.log

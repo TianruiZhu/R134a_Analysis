@@ -1,0 +1,45 @@
+运行与上传说明
+
+本代码已用课程提供的 boiling_data.xlsx 完整运行，全部聚合指标与修改版报告的参考结果一致。
+
+一、准备
+1. 解压代码包，安装 Python 3.12。
+2. 在代码目录打开终端，安装依赖：
+   python -m pip install -r requirements.txt
+
+二、运行（把 <数据路径> 换成你自己的本地路径）
+   python analyse.py "<数据路径>/boiling_data.xlsx" results
+   python figures.py results
+   python verify_results.py results/metrics.json
+
+看到 PASS 表示所有聚合结果与 reference_metrics.json 在数值容差内一致；
+若显示 FAIL，请先核对数据文件的 SHA-256 是否与 reference_metrics.json 中的一致。
+
+如果手上暂时没有课程数据，可以先跑合成数据自检（不需要真实数据）：
+   python smoke_test.py
+该脚本会生成一份 240 行的合成工作簿，跑通“读入—建模—评估—出图”全流程，
+用于确认代码本身在你的机器上可执行。
+输出写入 synthetic_results/ 子目录，不会覆盖真实实验的 results/。
+需要保留输出时：python smoke_test.py --workdir "./smoke"
+
+三、输出说明
+metrics.json：全部指标
+predictions.csv：逐条测试预测（含实测值，仅限本地保存，勿上传）
+figure1_sources.png：留一来源验证（报告 Fig. 1）
+figure2_quality.png：干度分组误差（报告 Fig. 2）
+figure3_predictions.png：预测与实测散点（报告 Fig. 3）
+
+四、上传 GitHub
+新建一个教师能够访问的仓库，上传本压缩包解压后的文件，不要只上传 ZIP。
+原始 boiling_data.xlsx 和运行生成的 predictions.csv 保留在本地；这些文件已列入 .gitignore。
+网页手动上传不会替你执行 .gitignore，因此仍须逐个检查勾选的文件。
+创建成功后，复制真实仓库页面链接，填到报告参考文献之后的 Appendix / GitHub repository。
+
+五、环境
+Python 3.12.14，NumPy 2.3.5，pandas 3.0.1，openpyxl 3.1.5，
+Pillow 12.3 及以上（已在 12.3.0 与 13.0.0 上验证通过）。
+实现为基于 NumPy 的分位数分箱回归森林，不是 scikit-learn 的 RandomForestRegressor。
+README 含英文方法说明、依赖、种子、划分方式、结果、数据使用与 AI 辅助声明。
+
+六、提交前
+请按课程要求补充你自己的运行检查、修改记录及其他 AI 使用情况。
